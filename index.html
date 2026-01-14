@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link type="Image/x-icon" href="favicon.ico" rel="icon">
   <title>Илья и Анна — Свадьба 12.06.2026</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@300;400&display=swap');
@@ -80,7 +81,7 @@
 
     h4 {
       font-size: 20px;
-      margin-top: 30px;
+      margin-top: 50px;
     }
 
     .countdown {
@@ -109,7 +110,7 @@
 
     h3 {
       font-size: 35px;
-      margin-bottom: 1rem;
+      margin-bottom: 25px;
     }
 
     p {
@@ -276,7 +277,28 @@
       color: #444;
     }
 
-    /* Адаптив для планшетов */
+    .info {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .info_img {
+      max-width: 250px;
+    }
+
+    .info_img img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .info__text {
+      max-width: 200px;
+      font-size: 20px;
+    }
+
     @media (max-width: 768px) {
       .details h3 {
         font-size: 1.6rem;
@@ -292,11 +314,7 @@
       }
     }
 
-    /* Адаптив для телефонов */
     @media (max-width: 480px) {
-      .details h3 {
-        font-size: 1.4rem;
-      }
 
       .details-item h4 {
         font-size: 1.2rem;
@@ -310,32 +328,22 @@
         padding: 12px;
         margin-bottom: 25px;
       }
-    }
 
-    .info {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 40px;
-    }
+      .info {
+        flex-direction: column;
+      }
 
-    .info_img {
-      max-width: 200px;
-    }
-
-    .info_img img {
-      width: 100%;
-      border-radius: 10px;
+      .info__text {
+        max-width: 100%;
+      }
     }
   </style>
 </head>
 
 <body>
-
   <header>
     <video autoplay muted loop playsinline id="bg-video">
       <source src="video.MOV" type="video/mp4">
-      Ваш браузер не поддерживает видео.
     </video>
     <h1>Илья и Анна</h1>
     <h2>12 июня 2026</h2>
@@ -345,10 +353,11 @@
   <section>
     <h3>ДОРОГИЕ ГОСТИ!</h3>
     <div class="info">
-      <div>Один день в этом году будет для нас особенным, и мы хотим провести его в кругу близких и друзей. С большим
+      <div class="info__text">Один день в этом году будет для нас особенным, и мы хотим провести его в кругу близких и
+        друзей. С большим
         удовольствием приглашаем вас на знаменательный праздник — нашу свадьбу!</div>
       <div class="info_img">
-        <img src="myhi.JPG" alt="">
+        <img src="myhi.JPG" alt="Илья и Аня">
       </div>
 
     </div>
@@ -375,7 +384,7 @@
     <p>Праздничный ужин и вечерняя программа пройдёт в Lake View Villa.</p>
     <p>Адрес: 📍деревня Казаки, 23, Горанский сельсовет, Минский район</p>
     <img src="villa.jpg" alt="Усадьба для свадьбы"
-      style="width:100%; border-radius:20px; margin-top:20px; box-shadow:0 10px 25px rgba(0,0,0,0.1);">
+      style="width:100%; max-width: 500px; border-radius:20px; margin-top:20px; box-shadow:0 10px 25px rgba(0,0,0,0.1);">
   </section>
 
   <section class="details">
@@ -404,6 +413,8 @@
         src="https://static.tildacdn.com/tild3636-3137-4435-a466-303031313236/IMG_9591_tilda395709.jpeg" alt="Пример">
       <img src="https://static.tildacdn.com/tild3137-3636-4930-b765-623436613964/IMG_9590_tilda395709.jpeg"
         alt="Пример">
+      <img src="https://static.tildacdn.com/tild3962-6562-4333-a365-613432623433/IMG_9594_tilda395709.jpeg"
+        alt="Пример">
       <img src="https://static.tildacdn.com/tild3938-3532-4166-b035-313437336462/IMG_9599_tilda395709.jpeg"
         alt="Пример">
       <img src="https://static.tildacdn.com/tild3132-3230-4965-b664-386662393534/IMG_9597_tilda395709.jpeg"
@@ -427,10 +438,6 @@
     <p id="response" style="display:none; color:green; margin-top:15px;">Спасибо! Ваш ответ отправлен 💌</p>
   </section>
   <footer> С любовью, Илья и Анна ❤️ </footer>
-
-  <!-- остальные секции: фото, о дне, место проведения, программа, дресс-код, форма RSVP, футер -->
-  <!-- вставь сюда оставшиеся блоки как в твоём предыдущем коде -->
-
   <script>
     const weddingDate = new Date('June 12, 2026 00:00:00').getTime();
     const daysEl = document.getElementById('days');

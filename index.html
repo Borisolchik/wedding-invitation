@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Илья и Анна — Свадьба 12.06.2026</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@300;400&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Marck+Script&family=Poiret+One&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poiret One", sans-serif;
+      color: #2e2e2e;
+      background-color: #fafafa;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* Видео фон */
+    #bg-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    header h1 {
+      font-size: 3.5rem;
+      margin-bottom: 0.5rem;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+
+      vertical-align: middle;
+      color: #ffffff;
+      font-size: 96px;
+      font-family: "Marck Script", cursive;
+      line-height: 1.55;
+      font-weight: 500;
+      background-position: center center;
+      border-color: transparent;
+      border-style: solid;
+    }
+
+    header h2 {
+      font-size: 30px;
+      font-weight: 300;
+      letter-spacing: 2px;
+      color: #fff;
+      margin-bottom: 1rem;
+      text-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    }
+
+    header p {
+      font-size: 25px;
+      max-width: 400px;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+      margin-bottom: 20px;
+    }
+
+    h4 {
+      font-size: 20px;
+      margin-top: 30px;
+    }
+
+    .countdown {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      font-size: 1.4rem;
+      color: #000;
+      text-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .countdown div {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 10px 20px;
+      border-radius: 10px;
+      min-width: 70px;
+    }
+
+    section {
+      max-width: 700px;
+      margin: 80px auto;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    h3 {
+      font-size: 35px;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: #444;
+    }
+
+    .schedule {
+      text-align: left;
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+      padding: 20px;
+      max-width: 500px;
+      margin: 20px auto;
+    }
+
+    .schedule p {
+      margin: 10px 0;
+    }
+
+    .photo-block img {
+      width: 100%;
+      border-radius: 20px;
+      margin: 40px 0;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .dresscode-mosaic {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .dresscode-mosaic img {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    input,
+    select,
+    textarea {
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #b8a398;
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(184, 163, 152, 0.2);
+    }
+
+    button {
+      background-color: #2e2e2e;
+      color: #fff;
+      border: none;
+      padding: 12px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #444;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px;
+      font-size: 0.9rem;
+      color: #777;
+      background-color: #f3f3f3;
+    }
+
+    iframe {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      height: 300px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2.5rem;
+      }
+
+      header h2 {
+        font-size: 1.5rem;
+      }
+
+      .countdown {
+        font-size: 1.2rem;
+        gap: 5px;
+      }
+
+      .countdown div {
+        min-width: 50px;
+        padding: 8px 12px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header h1 {
+        font-size: 2rem;
+      }
+
+      header h2 {
+        font-size: 1.2rem;
+      }
+
+      section {
+        margin: 40px auto;
+      }
+    }
+
+    .details {
+      max-width: 700px;
+      margin: 80px auto;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .details h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      margin-bottom: 30px;
+    }
+
+    .details-item {
+      margin-bottom: 40px;
+      text-align: left;
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .details-item h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .details-item p {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: #444;
+    }
+
+    /* Адаптив для планшетов */
+    @media (max-width: 768px) {
+      .details h3 {
+        font-size: 1.6rem;
+      }
+
+      .details-item h4 {
+        font-size: 1.3rem;
+      }
+
+      .details-item {
+        padding: 15px;
+        margin-bottom: 30px;
+      }
+    }
+
+    /* Адаптив для телефонов */
+    @media (max-width: 480px) {
+      .details h3 {
+        font-size: 1.4rem;
+      }
+
+      .details-item h4 {
+        font-size: 1.2rem;
+      }
+
+      .details-item p {
+        font-size: 0.95rem;
+      }
+
+      .details-item {
+        padding: 12px;
+        margin-bottom: 25px;
+      }
+    }
+
+    .info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .info_img {
+      max-width: 200px;
+    }
+
+    .info_img img {
+      width: 100%;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <video autoplay muted loop playsinline id="bg-video">
+      <source src="video.MOV" type="video/mp4">
+      Ваш браузер не поддерживает видео.
+    </video>
+    <h1>Илья и Анна</h1>
+    <h2>12 июня 2026</h2>
+    <p>Место для счастья — здесь, <br>время для счастья — сейчас</p>
+  </header>
+
+  <section>
+    <h3>ДОРОГИЕ ГОСТИ!</h3>
+    <div class="info">
+      <div>Один день в этом году будет для нас особенным, и мы хотим провести его в кругу близких и друзей. С большим
+        удовольствием приглашаем вас на знаменательный праздник — нашу свадьбу!</div>
+      <div class="info_img">
+        <img src="myhi.JPG" alt="">
+      </div>
+
+    </div>
+
+    <h4>ДО СВАДЬБЫ ОСТАЛОСЬ</h4>
+    <div class="countdown">
+      <div><span id="days">0</span><br>дней</div>
+      <div><span id="hours">0</span><br>часов</div>
+      <div><span id="minutes">0</span><br>минут</div>
+      <div><span id="seconds">0</span><br>секунд</div>
+    </div>
+
+  </section>
+  <section>
+    <h3>ТАЙМИНГ</h3>
+    <div class="schedule">
+      <p><strong>16:00</strong> — Сбор гостей и welcome-drink</p>
+      <p><strong>17:00</strong> — Праздничный банкет</p>
+      <p><strong>00:00</strong> — Завершение торжества</p>
+    </div>
+  </section>
+  <section>
+    <h3>Локация</h3>
+    <p>Праздничный ужин и вечерняя программа пройдёт в Lake View Villa.</p>
+    <p>Адрес: 📍деревня Казаки, 23, Горанский сельсовет, Минский район</p>
+    <img src="villa.jpg" alt="Усадьба для свадьбы"
+      style="width:100%; border-radius:20px; margin-top:20px; box-shadow:0 10px 25px rgba(0,0,0,0.1);">
+  </section>
+
+  <section class="details">
+    <h3>Детали</h3>
+
+    <div class="details-item">
+      <h4>Подарки</h4>
+      <p>Если вы хотите подарить ценный и нужный нам подарок, то просим уменьшить его габариты до размера почтового
+        конверта.</p>
+    </div>
+
+    <div class="details-item">
+      <h4>Цветы</h4>
+      <p>Приятным комплиментом для нас вместо цветов будет бутылочка вашего любимого алкогольного напитка, которую мы
+        откроем на ближайшем совместном празднике.</p>
+    </div>
+  </section>
+  <section>
+    <h3>Дресс-код</h3>
+    <p>Мы рады видеть вас в элегантном черном: Total Black Dress Code</p>
+    <p>Просим вас не надевать наряды белого цвета, в этот день он будет занят невестой.</p>
+    <div class="dresscode-mosaic"> <img
+        src="https://static.tildacdn.com/tild3837-3634-4261-a166-353836356533/IMG_9602_tilda395708.jpeg" alt="Пример">
+      <img src="https://static.tildacdn.com/tild6665-3066-4063-a664-373534623733/IMG_9598_tilda395709.jpeg"
+        alt="Пример"> <img
+        src="https://static.tildacdn.com/tild3636-3137-4435-a466-303031313236/IMG_9591_tilda395709.jpeg" alt="Пример">
+      <img src="https://static.tildacdn.com/tild3137-3636-4930-b765-623436613964/IMG_9590_tilda395709.jpeg"
+        alt="Пример">
+      <img src="https://static.tildacdn.com/tild3938-3532-4166-b035-313437336462/IMG_9599_tilda395709.jpeg"
+        alt="Пример">
+      <img src="https://static.tildacdn.com/tild3132-3230-4965-b664-386662393534/IMG_9597_tilda395709.jpeg"
+        alt="Пример">
+      <img src="https://static.tildacdn.com/tild3962-3636-4933-a335-313937376531/IMG_9592_tilda395709.jpeg"
+        alt="Пример">
+    </div>
+
+  </section>
+  <section>
+    <h3>Подтвердите участие</h3>
+    <p>Пожалуйста, ответьте до 20 мая 2026 года.</p>
+    <form id="rsvp-form"> <input type="text" name="name" placeholder="Ваше имя" required /> <select name="attendance"
+        required>
+        <option value="">Вы придёте?</option>
+        <option value="yes">Да, с радостью!</option>
+        <option value="no">К сожалению, не смогу</option>
+      </select> <input type="number" name="guests" placeholder="Количество гостей" min="1" max="5" /> <textarea
+        name="message" placeholder="Пожелания или комментарии"></textarea> <button type="submit">Отправить</button>
+    </form>
+    <p id="response" style="display:none; color:green; margin-top:15px;">Спасибо! Ваш ответ отправлен 💌</p>
+  </section>
+  <footer> С любовью, Илья и Анна ❤️ </footer>
+
+  <!-- остальные секции: фото, о дне, место проведения, программа, дресс-код, форма RSVP, футер -->
+  <!-- вставь сюда оставшиеся блоки как в твоём предыдущем коде -->
+
+  <script>
+    const weddingDate = new Date('June 12, 2026 00:00:00').getTime();
+    const daysEl = document.getElementById('days');
+    const hoursEl = document.getElementById('hours');
+    const minutesEl = document.getElementById('minutes');
+    const secondsEl = document.getElementById('seconds');
+
+    setInterval(() => {
+      const now = new Date().getTime();
+      const distance = weddingDate - now;
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+      daysEl.textContent = days;
+      hoursEl.textContent = hours;
+      minutesEl.textContent = minutes;
+      secondsEl.textContent = seconds;
+    }, 1000);
+  </script>
+</body>
+
+</html>
